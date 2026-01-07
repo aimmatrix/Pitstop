@@ -1,0 +1,399 @@
+/* Global Styles */
+:root {
+    --ferrari-red: #FF1801; /* Primary brand color */
+    --dark-grey: #333; /* Text color */
+    --light-grey: #e0e0e0; /* Widget background */
+    --site-bg: #808080; /* Main background */
+    --feed-bg: #505050; /* Darker than site-bg */
+    --white: #ffffff; /* Card and text color */
+    --border-radius: 8px; /* Consistent rounded corners */
+    --shadow: 0 2px 5px rgba(0,0,0,0.1); /* Subtle elevation */
+}
+
+* {
+    box-sizing: border-box; /* Include padding in width calculations */
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif; /* Google Font */
+    background-color: var(--site-bg);
+    color: var(--dark-grey);
+    height: 100vh; /* Full viewport height */
+    overflow: hidden; /* Main scroll handled in specific areas */
+}
+
+a {
+    text-decoration: none; /* Remove underline */
+    color: var(--ferrari-red); /* Brand color for links */
+}
+
+ul {
+    list-style: none; /* Remove default bullets */
+}
+
+.hidden {
+    display: none !important; /* Utility class for view switching */
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--ferrari-red);
+    color: var(--white);
+    border: none; /* Remove default border */
+    padding: 10px 20px;
+    border-radius: var(--border-radius);
+    font-weight: bold;
+    cursor: pointer; /* Show pointer on hover */
+    transition: background-color 0.3s; /* Smooth color change */
+}
+
+.btn-primary:hover {
+    background-color: #cc1300; /* Darker red on hover */
+}
+
+/* Auth Views (Login/Register) */
+#view-login, #view-register {
+    display: flex;
+    justify-content: center; /* Center horizontally */
+    align-items: center; /* Center vertically */
+    height: 100vh; /* Full viewport height */
+    background-color: var(--site-bg);
+}
+
+.auth-card {
+    background: var(--white); /* White card on grey background */
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow); /* Card elevation */
+    width: 100%;
+    max-width: 400px; /* Limit width on large screens */
+    text-align: center;
+}
+
+.logo-img {
+    width: 100%;
+    max-width: 200px; /* Large logo for auth pages */
+    height: auto;
+    margin-bottom: 1rem;
+}
+
+.logo-small-img {
+    width: 100%;
+    max-width: 150px; /* Smaller logo for sidebar */
+    height: auto;
+    margin-bottom: 2rem;
+}
+
+.auth-card h2 {
+    margin-bottom: 1.5rem; /* Space below heading */
+}
+
+.auth-card input {
+    width: 100%; /* Full width inputs */
+    padding: 10px;
+    margin-bottom: 1rem; /* Space between inputs */
+    border: 1px solid #ddd; /* Light border */
+    border-radius: var(--border-radius);
+}
+
+.auth-card button {
+    width: 100%; /* Full width button */
+}
+
+.auth-switch {
+    margin-top: 1rem; /* Space above switch link */
+    font-size: 0.9rem; /* Slightly smaller text */
+}
+
+/* App View Layout */
+#view-app {
+    display: flex; /* Three-column flex layout */
+    height: 100vh; /* Full viewport height */
+}
+
+/* Sidebar (Left) */
+.sidebar {
+    width: 250px; /* Fixed width */
+    background: var(--site-bg);
+    padding: 1.5rem;
+    border-right: 1px solid #ddd; /* Divider line */
+    display: flex;
+    flex-direction: column; /* Stack items vertically */
+    justify-content: space-between; /* Push user info to bottom */
+    flex-shrink: 0; /* Prevent shrinking */
+}
+
+
+.sidebar ul li {
+    margin-bottom: 1rem; /* Space between nav items */
+}
+
+.nav-link, #logout-btn {
+    display: block;
+    padding: 10px;
+    color: var(--dark-grey);
+    border-radius: var(--border-radius);
+    transition: all 0.3s;
+    cursor: pointer;
+    background: var(--white); /* Box background */
+    border: 1px solid #ccc; /* Visible border */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.nav-link:hover, #logout-btn:hover {
+    background-color: #fceceb; /* Light red tint */
+    color: var(--ferrari-red);
+}
+
+.nav-link.active {
+    border-left: 4px solid var(--ferrari-red); /* Active indicator */
+    background-color: #fceceb; /* Highlight active item */
+    color: var(--ferrari-red);
+    font-weight: bold;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1; /* Take remaining space */
+    padding: 2rem;
+    overflow-y: auto; /* Scrollable content area */
+}
+
+.content-section {
+    max-width: 800px; /* Constrain width for readability */
+    margin: 0 auto; /* Center the content */
+}
+
+/* Right Sidebar */
+.right-sidebar {
+    width: 300px; /* Fixed width */
+    background: var(--site-bg);
+    padding: 1.5rem;
+    border-left: 1px solid #ddd; /* Divider line */
+    flex-shrink: 0; /* Prevent shrinking */
+    overflow-y: auto; /* Scrollable widgets */
+}
+
+/* Widgets */
+.widget-card {
+    background: var(--light-grey); /* Light background for widgets */
+    border-radius: var(--border-radius);
+    padding: 1rem;
+    margin-bottom: 1.5rem; /* Space between widgets */
+}
+
+.widget-card h3 {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    color: var(--dark-grey);
+    border-bottom: 2px solid var(--ferrari-red); /* Accent underline */
+    padding-bottom: 0.5rem;
+    display: inline-block; /* Fit to content width */
+}
+
+.radio-item {
+    background: var(--white); /* White card for each radio message */
+    border-radius: 4px;
+    padding: 10px;
+    margin-bottom: 10px; /* Space between items */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05); /* Subtle shadow */
+}
+
+.radio-header {
+    display: flex;
+    justify-content: space-between; /* Driver and time on opposite ends */
+    font-size: 0.8rem; /* Smaller text */
+    margin-bottom: 5px;
+    color: #666; /* Muted text color */
+}
+
+.driver-number {
+    font-weight: bold;
+    color: var(--ferrari-red); /* Highlight driver number */
+}
+
+.radio-audio {
+    width: 100%; /* Full width audio player */
+    height: 30px; /* Compact height */
+    margin-top: 5px;
+}
+
+/* Feed Section */
+.pit-lane-input {
+    background: var(--feed-bg); /* Darker Feed BG */
+    color: var(--white);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 2rem;
+}
+
+.pit-lane-input h3 {
+    margin-bottom: 1rem;
+    color: var(--ferrari-red);
+}
+
+.pit-lane-input textarea {
+    width: 100%;
+    height: 80px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: var(--border-radius);
+    margin-bottom: 1rem;
+    resize: vertical;
+    background: #fff; /* Keep input readable */
+    color: #000; /* Ensure text is black */
+}
+
+.file-input-wrapper {
+    margin-bottom: 1rem; /* Space below file input */
+}
+
+.file-label {
+    display: inline-block; /* Inline with icon */
+    padding: 5px 10px;
+    background-color: #eee; /* Grey button background */
+    border-radius: 4px;
+    cursor: pointer; /* Show clickable */
+    font-size: 0.9rem;
+    color: #000; /* Ensure text is black */
+}
+
+.feed-container {
+    display: flex;
+    flex-direction: column; /* Stack posts vertically */
+    gap: 1.5rem; /* Space between posts */
+}
+
+/* Post Card */
+.post-card {
+    background: var(--feed-bg); /* Darker Feed BG */
+    color: var(--white); /* Text white */
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    padding: 1.5rem;
+    overflow: hidden;
+}
+
+.post-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    color: #ddd; /* Lighten header text */
+}
+
+.author-name {
+    font-weight: bold;
+    color: var(--ferrari-red); /* Highlight name */
+}
+
+.post-content {
+    margin-bottom: 1rem;
+    line-height: 1.5; /* Readable line spacing */
+}
+
+.post-image {
+    width: 100%; /* Full width of card */
+    height: auto; /* Maintain aspect ratio */
+    border-radius: var(--border-radius); /* Rounded corners */
+    margin-top: 0.5rem; /* Space above image */
+    max-height: 500px; /* Limit maximum height */
+    object-fit: cover; /* Crop to fit if needed */
+}
+
+/* Search Section */
+.search-box {
+    background: var(--white); /* White card background */
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow); /* Card elevation */
+}
+
+.search-box h3 {
+    margin-bottom: 1rem; /* Space below heading */
+}
+
+.search-box input {
+    width: 100%; /* Full width inputs */
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: var(--border-radius);
+    margin-bottom: 1rem; /* Space below input */
+}
+
+/* Differentiate Search Fields */
+#user-search-input {
+    border-left: 5px solid var(--ferrari-red); /* Red accent for user search */
+    background-color: #fffafa; /* Very light red tint */
+}
+
+#content-search-input {
+    border-left: 5px solid #333; /* Dark accent for content search */
+    background-color: #f5f5f5; /* Light grey tint */
+}
+
+.user-result-item {
+    padding: 10px;
+    border-bottom: 1px solid #eee; /* Divider between items */
+    display: flex;
+    justify-content: space-between; /* Username left, button right */
+    align-items: center; /* Vertical alignment */
+}
+
+.user-result-item:last-child {
+    border-bottom: none; /* Remove last divider */
+}
+
+/* Profile Section */
+.profile-card {
+    background: var(--white); /* White card background */
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow); /* Card elevation */
+    text-align: center; /* Center avatar and heading */
+}
+
+.profile-avatar-container {
+    display: flex;
+    justify-content: center; /* Center avatar horizontally */
+    margin-bottom: 1rem;
+}
+
+.profile-avatar {
+    width: 150px; /* Fixed dimensions */
+    height: 150px;
+    border-radius: 50%; /* Circular image */
+    object-fit: cover; /* Crop to fit circle */
+    border: 3px solid var(--ferrari-red); /* Brand color border */
+}
+
+.avatar-placeholder {
+    font-size: 4rem; /* Large emoji icon */
+    margin-bottom: 1rem;
+    width: 150px; /* Match avatar size */
+    height: 150px;
+    line-height: 150px; /* Center emoji vertically */
+    background: #f0f0f0; /* Light grey background */
+    border-radius: 50%; /* Circular placeholder */
+    margin: 0 auto 1rem auto; /* Center horizontally */
+}
+
+.profile-header h2 {
+    margin-bottom: 2rem; /* Space below username */
+    color: var(--ferrari-red); /* Brand color */
+}
+
+.profile-stats {
+    text-align: left; /* Left-align stats text */
+    max-width: 300px; /* Constrain width */
+    margin: 0 auto; /* Center the stats block */
+}
+
+.profile-stats p {
+    margin-bottom: 0.5rem; /* Space between stat items */
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #eee; /* Divider between stats */
+}

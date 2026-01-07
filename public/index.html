@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pitstop - F1 Social Network</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- This loads the Google Font 'Roboto' for better typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- This loads the main frontend logic script -->
+    <script src="js/frontend.js?v=26" defer></script>
+</head>
+<body>
+
+            <!-- Login View -->
+    <!-- This section handles user login -->
+    <div id="view-login" class="view">
+        <div class="auth-card">
+            <img src="/M01043882/uploads/PitstopLogo (2).png" alt="Pitstop Logo" class="logo-img">
+            <h2>Login to Timeline</h2>
+            <form id="login-form">
+                <input type="text" id="login-username" placeholder="Username" required>
+                <input type="password" id="login-password" placeholder="Password" required>
+                <button type="submit" class="btn-primary">Start Engine</button>
+            </form>
+            <p class="auth-switch">New Racer? <a href="#" id="link-to-register">Join the Grid</a></p>
+        </div>
+    </div>
+
+    <!-- Registerion View -->
+    <!-- This section handles new user registration -->
+    <div id="view-register" class="view hidden">
+        <div class="auth-card">
+            <img src="/M01043882/uploads/PitstopLogo (2).png" alt="Pitstop Logo" class="logo-img">
+            <h2>Join the Grid</h2>
+            <form id="register-form">
+                <input type="text" id="register-username" placeholder="Username" required>
+                <input type="email" id="register-email" placeholder="Email" required>
+                <input type="password" id="register-password" placeholder="Password" required>
+                <button type="submit" class="btn-primary">Get Super License</button>
+            </form>
+            <p class="auth-switch">Already have a license? <a href="#" id="link-to-login">Login</a></p>
+        </div>
+    </div>
+
+
+    <!-- This is the main dashboard of the application -->
+    <div id="view-app" class="view hidden">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <img src="/M01043882/uploads/PitstopLogo (2).png" alt="Pitstop Logo" class="logo-small-img">
+            <ul>
+                <li><a href="#" class="nav-link active" data-target="feed">Timeline (Feed)</a></li>
+                <li><a href="#" class="nav-link" data-target="search">Search</a></li>
+                <li><a href="#" class="nav-link" data-target="profile">Garage (Profile)</a></li>
+                <li><a href="#" id="logout-btn">Box Box (Logout)</a></li>
+            </ul>
+            <div id="user-info-display"></div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Feed Section -->
+            <!-- This is where users can post and see updates -->
+            <div id="feed-section" class="content-section">
+                <div class="pit-lane-input">
+                    <h3>Pit Lane</h3>
+                    <form id="post-form">
+                        <textarea id="post-text" placeholder="What's happening on track?" required></textarea>
+                        <div class="file-input-wrapper">
+                            <label for="post-image" class="file-label">📷 Add Telemetry (Image)</label>
+                            <input type="file" id="post-image" accept="image/*">
+                        </div>
+                        <button type="submit" class="btn-primary">Radio Check (Post)</button>
+                    </form>
+                </div>
+                
+                <div id="the-track-feed" class="feed-container">
+                    <!-- Posts will be injected here dynamically by JS -->
+                </div>
+            </div>
+
+            <!-- Search Section -->
+            <!-- This allows users to find other users to follow and search content -->
+            <div id="search-section" class="content-section hidden">
+                <div class="search-box">
+                    <h3>Find Drivers</h3>
+                    <input type="text" id="user-search-input" placeholder="Search by username...">
+                    <div id="user-search-results" class="search-results-container"></div>
+
+                    <h3 style="margin-top: 2rem; border-top: 1px solid #eee; padding-top: 1rem;">Find Content</h3>
+                    <input type="text" id="content-search-input" placeholder="Search posts keywords...">
+                    <div id="content-search-results" class="search-results-container"></div>
+                </div>
+            </div>
+
+            <!-- Profile Section -->
+            <!-- This displays the user's profile, stats, and picture -->
+            <div id="profile-section" class="content-section hidden">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar-container">
+                            <img id="profile-image" src="" alt="Profile" class="profile-avatar hidden">
+                            <div id="profile-placeholder" class="avatar-placeholder">👤</div>
+                        </div>
+                        <form id="profile-upload-form" style="margin: 1rem 0;">
+                            <label for="profile-upload-input" class="file-label" style="font-size: 0.8rem; background-color: var(--ferrari-red); color: white;">Change Picture</label>
+                            <input type="file" id="profile-upload-input" accept="image/*" style="display: none;">
+                        </form>
+                        <h2 id="profile-username">Driver Name</h2>
+                    </div>
+                    <div class="profile-stats">
+                        <p><strong>Email:</strong> <span id="profile-email"></span></p>
+                        <div style="display: flex; justify-content: space-around; margin-top: 1rem; border-top: 1px solid #eee; padding-top: 1rem;">
+                            <div style="text-align: center;">
+                                <strong style="font-size: 1.2rem; color: var(--ferrari-red);" id="profile-following-count">0</strong><br>
+                                <span style="font-size: 0.8rem; color: #666;">Following</span>
+                            </div>
+                            <div style="text-align: center;">
+                                <strong style="font-size: 1.2rem; color: var(--ferrari-red);" id="profile-followers-count">0</strong><br>
+                                <span style="font-size: 0.8rem; color: #666;">Followers</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Sidebar -->
+        <!-- This contains live widgets for extra information -->
+        <aside class="right-sidebar">
+            <!-- Team Radio Widget -->
+            <div id="team-radio-widget" class="widget-card">
+                <h3>Pit Wall Radio 🎧</h3>
+                <div id="team-radio-list">
+                    <!-- Radio messages injected here -->
+                    <p style="font-size: 0.9rem; color: #666;">Listening to team radio...</p>
+                </div>
+            </div>
+
+        </aside>
+    </div>
+
+</body>
+</html>
